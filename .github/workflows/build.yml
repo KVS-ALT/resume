@@ -18,6 +18,10 @@ jobs:
         with:
           root_file: resume.tex
       - run: mkdir site && mv resume.pdf site/Keith_Singh_Resume.pdf && cp index.html site/
+      - name: Make link preview image (top of page 1)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pdftoppm -png -r 150 -x 0 -y 0 -W 1275 -H 668 -singlefile site/Keith_Singh_Resume.pdf site/preview
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
